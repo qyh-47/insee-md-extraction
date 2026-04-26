@@ -1,0 +1,44 @@
+# INSEE Configuration
+insee:
+  name: "INSEE BDM"
+  description: "Banque de Données Macro-économiques"
+  base_url: "https://bdm.insee.fr/series/sdmx"
+  
+  endpoints:
+    dataflow: "/dataflow"
+    series: "/data/SERIES_BDM"
+    structure: "/structure"
+  
+  # Metadata file URLs (updated monthly)
+  metadata_files:
+    - name: "correspondance_idbank_dimension"
+      url: "https://www.insee.fr/fr/statistiques/fichier/2862759/202603_correspondance_idbank_dimension.zip"
+      description: "Mapping of idbank to dimensions"
+    - name: "liste_variables_modalites"
+      url: "https://www.insee.fr/fr/statistiques/fichier/2862759/202603_liste_variables_modalites.zip"
+      description: "Dimension codes and labels"
+  
+  # Common dimensions for validation
+  required_dimensions:
+    - "PERIODICITE"
+    - "INDICATEUR"
+    - "ZONE_GEO"
+    - "UNITE"
+    - "CORRECTION"
+
+# Eurostat Configuration (template for future sources)
+eurostat:
+  name: "Eurostat"
+  description: "European Union Statistics"
+  base_url: "https://ec.europa.eu/eurostat/api/dissemination"
+  
+  endpoints:
+    dataflow: "/sdmx/2.1/dataflow"
+    series: "/sdmx/2.1/data"
+  
+  metadata_files: []
+
+# Add new sources here
+sources:
+  insee: *insee
+  # eurostat: *eurostat

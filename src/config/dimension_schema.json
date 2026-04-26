@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "INSEE Dimension Schema",
+  "description": "Schema for validating INSEE metadata dimensions",
+  "type": "object",
+  "properties": {
+    "idbank": {
+      "type": "string",
+      "pattern": "^[0-9]{9}$",
+      "description": "Unique 9-digit identifier for time series"
+    },
+    "dataflow": {
+      "type": "string",
+      "description": "Thematic grouping identifier"
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "Dimension key-value pairs",
+      "properties": {
+        "PERIODICITE": {
+          "type": "string",
+          "enum": ["A", "M", "Q", "T", "W", "D"],
+          "description": "Frequency: Annual, Monthly, Quarterly, Weekly, Daily"
+        },
+        "INDICATEUR": {
+          "type": "string",
+          "description": "Indicator type code"
+        },
+        "ZONE_GEO": {
+          "type": "string",
+          "description": "Geographic area code (FE, FM, regions)"
+        },
+        "UNITE": {
+          "type": "string",
+          "description": "Measurement unit (EUROS, INDICE, PC)"
+        },
+        "CORRECTION": {
+          "type": "string",
+          "enum": ["CVS-CJO", "BRUT", "CVS", "DESAISONNALISE"],
+          "description": "Adjustment type"
+        },
+        "SECT-INST": {
+          "type": "string",
+          "description": "Institutional sector code"
+        },
+        "NAF": {
+          "type": "string",
+          "description": "NACE/NAF activity classification"
+        }
+      }
+    }
+  },
+  "required": ["idbank", "dataflow"]
+}
